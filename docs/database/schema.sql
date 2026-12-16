@@ -4,21 +4,21 @@ CREATE TABLE categorie (
     id INT PRIMARY KEY AUTO_INCREMENT,
 
     nom VARCHAR (100) NOT NULL UNIQUE 
-)
+);
 
 CREATE TABLE  fournisseur (
     id INT PRIMARY KEY AUTO_INCREMENT,
     nom VARCHAR (100) NOT NULL,
     ville VARCHAR (100)  NOT NULL,
     telephone VARCHAR(20) NOT NULL 
-)
+);
 CREATE TABLE client (
     id int PRIMARY KEY AUTO_INCREMENT,
     nom VARCHAR (100) NOT NULL ,
     ville VARCHAR (100)  NOT NULL,  
     telephone VARCHAR (20) NOT NULL, 
     email VARCHAR (100) NOT NULL UNIQUE
-)
+);
 
 CREATE TABLE plante (
     id int PRIMARY KEY AUTO_INCREMENT,
@@ -28,7 +28,7 @@ CREATE TABLE plante (
     seuil_alerte int NOT NULL check (seuil_alerte>=0), 
     categorie_id int NOT NULL,
      FOREIGN KEY (categorie_id) references categorie(id)
-)
+);
 
 CREATE TABLE commande (
     id int PRIMARY KEY AUTO_INCREMENT,
@@ -36,16 +36,16 @@ CREATE TABLE commande (
     statut VARCHAR(20) not NULL CHECK (statut IN ('pending', 'delivered', 'cancelled')) ,
     client_id int not NULL ,
     FOREIGN KEY (client_id) references client(id)
-)
+);
 
 CREATE  TABLE fournisseur_plante (
     fournisseur_id int not NULL,
-    plante_id NOT NULL,
+    plante_id INT NOT NULL,
     prix_achat decimal (10,2) NOT NULL check (prix_achat> 0),
     PRIMARY KEY  (fournisseur_id, plante_id),
     FOREIGN key (fournisseur_id) references fournisseur(id),
     FOREIGN key (plante_id) references plante(id)
-   )
+);
 
 CREATE TABLE commande_plante (
  commande_id int NOT NULL ,
@@ -55,4 +55,4 @@ CREATE TABLE commande_plante (
  PRIMARY key (commande_id, plante_id),
  FOREIGN key (commande_id) references commande(id),
  FOREIGN key (plante_id) references plante(id)
-)
+);
